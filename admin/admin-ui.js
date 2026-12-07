@@ -35,7 +35,7 @@
         var galleryData = values[1].status === "fulfilled" ? values[1].value : null;
         var verseData = values[2].status === "fulfilled" ? values[2].value : null;
         var filiales = Array.isArray(filialData) ? filialData : filialData && filialData.filiales;
-        var photos = Array.isArray(galleryData) ? galleryData : galleryData && (galleryData.imagenes || galleryData.images || galleryData.galeria);
+        var photos = Array.isArray(galleryData) ? galleryData : galleryData && ((galleryData.principal && galleryData.principal.imagenes) || galleryData.imagenes || galleryData.images || galleryData.galeria);
         set("overviewFiliales", Array.isArray(filiales) ? filiales.length : "—");
         set("overviewPhotos", Array.isArray(photos) ? photos.filter(function (item) { return item && item.published !== false; }).length : "—");
         set("overviewVerse", verseData && verseData.published !== false ? "Activo" : "Oculto");
