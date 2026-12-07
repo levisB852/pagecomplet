@@ -24,7 +24,7 @@
       sectionSelect.replaceChildren();
       const primary = document.createElement("option");
       primary.value = "principal";
-      primary.textContent = current.principal?.titulo || current.tituloPrincipal || "Eventos juveniles";
+      primary.textContent = current.tituloPrincipal || "Eventos juveniles";
       sectionSelect.append(primary);
       (Array.isArray(current.secciones) ? current.secciones : []).forEach(function (section, index) {
         if (!section || section.published === false) return;
@@ -113,12 +113,9 @@
         images = section.imagenes;
         sectionName = section.titulo || "sección seleccionada";
       } else {
-        current.principal = current.principal && typeof current.principal === "object" ? current.principal : {};
-        current.principal.imagenes = Array.isArray(current.principal.imagenes)
-          ? current.principal.imagenes
-          : (Array.isArray(current.imagenes) ? current.imagenes : []);
-        images = current.principal.imagenes;
-        sectionName = current.principal.titulo || current.tituloPrincipal || "Eventos juveniles";
+        current.imagenes = Array.isArray(current.imagenes) ? current.imagenes : [];
+        images = current.imagenes;
+        sectionName = current.tituloPrincipal || "Eventos juveniles";
       }
       const uploaded = [];
 

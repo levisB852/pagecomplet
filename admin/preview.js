@@ -3,7 +3,7 @@
 
   const GalleryPreview = createClass({
     render: function () {
-      const value = this.props.entry.getIn(["data", "principal", "imagenes"]) || this.props.entry.getIn(["data", "imagenes"]);
+      const value = this.props.entry.getIn(["data", "imagenes"]);
       const images = value && value.toJS ? value.toJS() : [];
       function normalize(item) {
         if (typeof item === "string") return [{ image: item, alt: "Fotografía de evento juvenil" }];
@@ -17,7 +17,7 @@
       return h("main", { className: "gallery-preview" },
         h("header", { className: "gallery-preview__head" },
           h("span", {}, "Vista previa"),
-          h("h1", {}, this.props.entry.getIn(["data", "principal", "titulo"]) || "Eventos Juveniles"),
+          h("h1", {}, "Eventos Juveniles"),
           h("p", {}, `${published.length} ${published.length === 1 ? "fotografía publicada" : "fotografías publicadas"}`)
         ),
         published.length

@@ -24,24 +24,21 @@ collections:
         file: "data/galeria.json"
         format: "json"
         fields:
-          - label: "Seccion principal (bloque plegable)"
-            name: "principal"
-            widget: "object"
+          - { label: "Nombre de la seccion principal", name: "tituloPrincipal", widget: "string", default: "Eventos juveniles" }
+          - { label: "Descripcion de la seccion principal", name: "descripcionPrincipal", widget: "string", required: false }
+          - label: "Fotografias de la seccion principal"
+            name: "imagenes"
+            widget: "list"
+            label_singular: "Agregar fotografias"
+            hint: "Las fotografías se muestran en un panel compacto con desplazamiento propio. Para cargar varias de una vez usa Fotos en el menú inferior."
+            allow_add: true
             collapsed: true
-            summary: "{{fields.titulo}} · abrir solo para editar sus fotografias"
-            hint: "Este bloque permanece cerrado para que puedas llegar rápidamente a Otras secciones. Ábrelo únicamente cuando necesites modificar la sección principal."
-            fields:
-              - { label: "Nombre", name: "titulo", widget: "string", default: "Eventos juveniles" }
-              - { label: "Descripcion", name: "descripcion", widget: "string", required: false }
-              - label: "Fotografias"
-                name: "imagenes"
-                widget: "list"
-                label_singular: "Agregar fotografia"
-                hint: "Para cargar varias de una vez usa Fotos en el menú inferior."
-                allow_add: true
-                collapsed: true
-                add_to_top: true
-                field: { label: "Seleccionar una imagen", name: "image", widget: "image", choose_url: false }
+            add_to_top: true
+            field:
+              label: "Seleccionar una imagen"
+              name: "image"
+              widget: "image"
+              choose_url: false
           - label: "Otras secciones"
             name: "secciones"
             widget: "list"

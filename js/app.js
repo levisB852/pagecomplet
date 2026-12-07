@@ -1242,14 +1242,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const response = await fetch("/data/galeria.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`Galería no disponible (${response.status})`);
     const data = await response.json();
-    const primaryData = data.principal || {};
     const primary = {
       id: "principal",
-      title: primaryData.titulo || data.tituloPrincipal || "Eventos juveniles",
-      description: primaryData.descripcion || data.descripcionPrincipal || "",
-      rawImages: Array.isArray(primaryData.imagenes)
-        ? primaryData.imagenes
-        : (Array.isArray(data.imagenes) ? data.imagenes : [])
+      title: data.tituloPrincipal || "Eventos juveniles",
+      description: data.descripcionPrincipal || "",
+      rawImages: Array.isArray(data.imagenes) ? data.imagenes : []
     };
     const extraSections = (Array.isArray(data.secciones) ? data.secciones : [])
       .filter(section => section && section.published !== false && section.titulo)
