@@ -1,4 +1,4 @@
-const CACHE_NAME = "iadsder-pwa-v57";
+const CACHE_NAME = "iadsder-pwa-v58";
 
 const PRECACHE_URLS = [
   "/",
@@ -120,8 +120,14 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  // Las imágenes optimizadas comparten la ruta /.netlify/images y se
+  // distinguen por sus parámetros. En ellas nunca se debe ignorar la búsqueda.
+  const cacheMatch = url.pathname === "/.netlify/images"
+    ? caches.match(request)
+    : caches.match(request, { ignoreSearch: true });
+
   event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then(cached => {
+    cacheMatch.then(cached => {
       if (cached) return cached;
 
       return fetch(request).then(response => {
