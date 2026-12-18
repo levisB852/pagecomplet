@@ -36,6 +36,16 @@ function isPublished(item) {
   return true;
 }
 
+// Sirve miniaturas más ligeras en producción sin alterar las fotografías
+// originales usadas por el visor a pantalla completa.
+function optimizedLocalImage(source, width, height) {
+  const value = String(source || "").trim();
+  if (!value || !value.startsWith("/") || value.startsWith("//")) return value;
+  if (["localhost", "127.0.0.1"].includes(location.hostname)) return value;
+  const size = `&w=${width}${height ? `&h=${height}&fit=cover` : ""}`;
+  return `/.netlify/images?url=${encodeURIComponent(value)}${size}&q=78`;
+}
+
 // ============================================================
 // 3. MENU MOVIL
 // ============================================================
@@ -1087,7 +1097,7 @@ document.addEventListener("DOMContentLoaded", () => {
     card.dataset.circuit = item.circuit || "";
     card.innerHTML = `
       <button class="filial-item" type="button">
-        <img src="${image}" alt="${name}" loading="lazy" decoding="async">
+        <img src="${optimizedLocalImage(image, 720, 480)}" alt="${name}" loading="lazy" decoding="async" width="720" height="480">
         ${photoBadge}
       </button>
       <h3>${name}</h3>
@@ -1196,10 +1206,12 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.setAttribute("aria-label", `${language === "en" ? "Open photo from" : "Abrir fotografía de"} ${img.section}`);
 
       const im = document.createElement("img");
-      im.src = img.image;
+      im.src = optimizedLocalImage(img.image, 720, 480);
       im.alt = img.alt || img.section || "Foto";
       im.loading = "lazy";
       im.decoding = "async";
+      im.width = 720;
+      im.height = 480;
 
       const label = document.createElement("span");
       label.className = "gallery-item__label";
@@ -1239,14 +1251,17 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   try {
-    const response = await fetch("/data/galeria.json", { cache: "no-cache" });
-    if (!response.ok) throw new Error(`Galería no disponible (${response.status})`);
-    const data = await response.json();
+    const [response, primaryResponse] = await Promise.all([
+      fetch("/data/galeria.json", { cache: "no-cache" }),
+      fetch("/data/galeria-principal.json", { cache: "no-cache" })
+    ]);
+    if (!response.ok || !primaryResponse.ok) throw new Error("Galería no disponible");
+    const [data, primaryData] = await Promise.all([response.json(), primaryResponse.json()]);
     const primary = {
       id: "principal",
-      title: data.tituloPrincipal || "Eventos juveniles",
-      description: data.descripcionPrincipal || "",
-      rawImages: Array.isArray(data.imagenes) ? data.imagenes : []
+      title: primaryData.tituloPrincipal || "Eventos juveniles",
+      description: primaryData.descripcionPrincipal || "",
+      rawImages: Array.isArray(primaryData.imagenes) ? primaryData.imagenes : []
     };
     const extraSections = (Array.isArray(data.secciones) ? data.secciones : [])
       .filter(section => section && section.published !== false && section.titulo)

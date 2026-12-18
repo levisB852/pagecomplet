@@ -23,7 +23,18 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 progress { width: 100%; height: 14px; margin-top: 12px; accent-color: #1d6548; }
 .bulk__result--error { color: #851e1e; background: #fff0f0; }
 .bulk__result--success { color: #155538; background: #e8f7ee; }
-@media (max-width: 480px) { .bulk { padding: 14px 10px 30px; } .bulk__card { border-radius: 18px; } }
+@media (max-width: 480px) {
+  .bulk { width:100%;padding:12px 8px 28px;overflow-x:hidden; }
+  .bulk__card { padding:18px 13px;border-radius:17px;box-shadow:0 10px 30px rgba(21,67,48,.10); }
+  .bulk__logo { width:54px;height:54px; }
+  .bulk h1 { font-size:1.65rem;line-height:1.1; }
+  .bulk__intro { font-size:.9rem; }
+  .bulk__picker { min-height:145px;margin-top:17px;padding:16px 10px;border-radius:14px; }
+  .bulk__preview { grid-template-columns:repeat(3,minmax(0,1fr));gap:6px; }
+  .bulk__preview img { border-radius:8px; }
+  .bulk__progress-head { align-items:flex-start;flex-direction:column;gap:4px; }
+  .bulk__progress,.bulk__result,.bulk__login { padding:14px;border-radius:12px; }
+}
 .bulk__section-label{
   display:block;
   margin:.2rem 0 .45rem;

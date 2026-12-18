@@ -3,8 +3,8 @@
 
   const GalleryPreview = createClass({
     render: function () {
-      const value = this.props.entry.getIn(["data", "imagenes"]);
-      const images = value && value.toJS ? value.toJS() : [];
+      const value = this.props.entry.getIn(["data", "secciones"]);
+      const sections = value && value.toJS ? value.toJS() : [];
       function normalize(item) {
         if (typeof item === "string") return [{ image: item, alt: "Fotografía de evento juvenil" }];
         if (Array.isArray(item)) return item.flatMap(normalize);
@@ -12,13 +12,15 @@
         const sources = Array.isArray(item.image) ? item.image : [item.image];
         return sources.flatMap(source => Array.isArray(source) ? source.flatMap(normalize) : (source ? [{ ...item, image: source }] : []));
       }
-      const published = images.flatMap(normalize);
+      const published = sections
+        .filter(section => section && section.published !== false)
+        .flatMap(section => (Array.isArray(section.imagenes) ? section.imagenes : []).flatMap(normalize));
 
       return h("main", { className: "gallery-preview" },
         h("header", { className: "gallery-preview__head" },
           h("span", {}, "Vista previa"),
-          h("h1", {}, "Eventos Juveniles"),
-          h("p", {}, `${published.length} ${published.length === 1 ? "fotografía publicada" : "fotografías publicadas"}`)
+          h("h1", {}, "Secciones de la galería"),
+          h("p", {}, `${sections.length} ${sections.length === 1 ? "sección" : "secciones"} · ${published.length} ${published.length === 1 ? "fotografía" : "fotografías"}`)
         ),
         published.length
           ? h("div", { className: "gallery-preview__grid" }, published.map((image, index) =>

@@ -380,41 +380,6 @@ body {
   box-shadow: 0 5px 16px rgba(23,75,53,.06) !important;
 }
 
-/* Galería: mantiene las listas grandes fuera del flujo hasta que se necesiten. */
-.admin-gallery-list-controller {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin: 8px 0 12px;
-  padding: 13px 14px;
-  border: 1px solid #cfe0d6;
-  border-radius: 14px;
-  background: linear-gradient(135deg,#f2f8f4,#fff);
-}
-.admin-gallery-list-controller span { display: grid; gap: 3px; }
-.admin-gallery-list-controller b { color: #174b35; font-size: .88rem; }
-.admin-gallery-list-controller small { color: #687970; line-height: 1.35; }
-.admin-gallery-list-controller button {
-  flex: 0 0 auto;
-  padding: 9px 13px;
-  border: 0;
-  border-radius: 10px;
-  color: #fff;
-  background: #236b4c;
-  cursor: pointer;
-}
-.admin-gallery-photo-list {
-  max-height: 340px;
-  padding: 8px !important;
-  overflow: auto !important;
-  overscroll-behavior: contain;
-  border: 1px solid #d5e3db;
-  border-radius: 14px;
-  background: #edf4ef;
-}
-.admin-gallery-photo-list.is-collapsed { display: none !important; }
-
 #nc-root [class*="Toolbar"] {
   border-radius: 14px !important;
 }
@@ -426,9 +391,11 @@ body {
 }
 
 @media (max-width: 800px) {
-  #nc-root { overflow-x: hidden; padding-bottom: 18px; }
-  #nc-root header { position: sticky !important; top: 0; z-index: 1000; }
-  #nc-root main { width: 100%; padding-inline: 10px !important; overflow-x: clip; }
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  #nc-root { width: 100%; overflow-x: hidden; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  #nc-root > div > header { position: sticky !important; top: 0; z-index: 1000; }
+  #nc-root header > div { max-width: 100%; }
+  #nc-root main { width: 100%; max-width: 100%; padding-inline: 10px !important; overflow-x: clip; }
   #nc-root h1 { font-size: 1.45rem !important; line-height: 1.16 !important; }
   #nc-root h2 { font-size: 1.17rem !important; }
   #nc-root input,
@@ -448,7 +415,18 @@ body {
     box-shadow: none !important;
   }
   #nc-root [class*="PreviewPane"] { display: none !important; }
-  #nc-root [class*="EditorContainer"] { grid-template-columns: minmax(0, 1fr) !important; }
+  #nc-root [class*="EditorContainer"] {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #nc-root [class*="EditorControlPane"],
+  #nc-root [class*="ControlPaneContainer"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
   #nc-root [class*="ListItem"] {
     padding: 4px !important;
     border-radius: 14px !important;
@@ -457,12 +435,65 @@ body {
   #nc-root [class*="ListItem"] button { min-width: 44px; }
   #nc-root [class*="EditorToolbar"] {
     position: sticky !important;
-    top: 60px;
+    top: 56px;
     z-index: 50;
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 6px !important;
+    padding: 7px !important;
+    overflow-x: auto;
     border: 1px solid #d9e6de !important;
     background: rgba(255,255,255,.96) !important;
     box-shadow: 0 8px 24px rgba(23,75,53,.12) !important;
   }
+  #nc-root [class*="EditorToolbar"] button {
+    flex: 1 0 auto;
+    min-width: 88px;
+    min-height: 42px !important;
+    padding: 8px 10px !important;
+    font-size: .78rem !important;
+  }
+  #nc-root [class*="CollectionTop"],
+  #nc-root [class*="EntriesCollection"],
+  #nc-root [class*="CollectionPage"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  #nc-root [class*="CollectionTop"] {
+    align-items: stretch !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  #nc-root [class*="EntryCard"],
+  #nc-root [class*="Card"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  #nc-root [class*="Field"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  #nc-root [role="dialog"],
+  #nc-root [class*="Modal"] {
+    width: calc(100vw - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: calc(100dvh - 24px) !important;
+    margin: 8px !important;
+    overflow: auto !important;
+    border-radius: 16px !important;
+  }
+  #nc-root [class*="Modal"] img,
+  #nc-root [role="dialog"] img { max-width: 100%; height: auto; }
+  #nc-root [class*="Dropdown"],
+  #nc-root [class*="MenuList"] {
+    max-width: calc(100vw - 20px) !important;
+    overflow-x: hidden !important;
+  }
+  #nc-root table { display: block; width: 100%; overflow-x: auto; }
   #nc-root input[type="file"] {
     width: 100% !important;
     min-height: 54px !important;
@@ -496,24 +527,6 @@ body {
   .admin-gallery-route #nc-root [class*="ListItem"] > div {
     min-width: 0 !important;
   }
-  .admin-gallery-list-controller {
-    align-items: stretch;
-    flex-direction: column;
-    gap: 10px;
-    margin: 7px 0 10px;
-    padding: 12px;
-    border-radius: 12px;
-  }
-  .admin-gallery-list-controller b { font-size: .84rem; }
-  .admin-gallery-list-controller small { font-size: .76rem; }
-  .admin-gallery-list-controller button { width: 100%; min-height: 48px !important; }
-  .admin-gallery-photo-list {
-    width: 100% !important;
-    max-height: 230px;
-    padding: 5px !important;
-    border-radius: 11px;
-    -webkit-overflow-scrolling: touch;
-  }
 }
 
 @media (max-width: 430px) {
@@ -527,5 +540,30 @@ body {
   .admin-gallery-route #nc-root input,
   .admin-gallery-route #nc-root textarea,
   .admin-gallery-route #nc-root select { width: 100% !important; }
-  .admin-gallery-photo-list { max-height: 205px; }
+  #nc-root h1 { font-size: 1.28rem !important; }
+  #nc-root [class*="EditorToolbar"] { top: 52px; }
+  #nc-root [class*="EditorToolbar"] button { min-width: 80px; font-size: .74rem !important; }
+}
+
+/* Ajustes móviles para el inicio y la moderación completa. */
+@media (max-width: 680px) {
+  .admin-overview__stats { gap: 8px; }
+  .admin-overview__stats a { min-height: 112px; padding: 12px; border-radius: 15px; }
+  .admin-overview__stats span { font-size: .72rem; }
+  .admin-overview__stats b { font-size: 1.7rem; }
+  .admin-overview__stats small { font-size: .7rem; }
+  .admin-overview__quick { padding: 14px; border-radius: 17px; }
+  .admin-overview__quick a { padding: 12px; }
+  .moderation-page { padding: 14px 10px 92px; }
+  .moderation-header { margin-bottom: 16px; }
+  .moderation-header h1 { font-size: 2rem; }
+  .moderation-header nav { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .moderation-main { padding: 12px; border-radius: 17px; }
+  .moderation-toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .moderation-toolbar button { width: 100%; min-width: 0; padding: 9px 7px; }
+  .moderation-refresh { grid-column: 1 / -1; }
+  .moderation-card { padding: 16px 14px; border-radius: 15px; }
+  .moderation-card blockquote { margin: 14px 0 17px; font-size: 1.05rem; line-height: 1.5; }
+  .moderation-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .moderation-actions button { width: 100%; padding: 11px 8px; }
 }

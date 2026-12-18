@@ -1,4 +1,4 @@
-const CACHE_NAME = "iadsder-pwa-v55";
+const CACHE_NAME = "iadsder-pwa-v57";
 
 const PRECACHE_URLS = [
   "/",
@@ -16,6 +16,7 @@ const PRECACHE_URLS = [
   "/data/versiculo.json",
   "/data/filiales.json",
   "/data/galeria.json",
+  "/data/galeria-principal.json",
   "/data/videos.json",
   "/data/en-vivo.json",
   "/data/novedades.json",

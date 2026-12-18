@@ -19,12 +19,16 @@
     if (!user || !sectionSelect) return;
     try {
       const token = await user.jwt();
-      const galleryFile = await gateway("data/galeria.json?ref=main", { method: "GET", headers: { "Accept": "application/vnd.github+json" } }, token);
+      const [galleryFile, primaryFile] = await Promise.all([
+        gateway("data/galeria.json?ref=main", { method: "GET", headers: { "Accept": "application/vnd.github+json" } }, token),
+        gateway("data/galeria-principal.json?ref=main", { method: "GET", headers: { "Accept": "application/vnd.github+json" } }, token)
+      ]);
       const current = JSON.parse(atob(String(galleryFile.content).replace(/\s/g, "")));
+      const primaryData = JSON.parse(atob(String(primaryFile.content).replace(/\s/g, "")));
       sectionSelect.replaceChildren();
       const primary = document.createElement("option");
       primary.value = "principal";
-      primary.textContent = current.tituloPrincipal || "Eventos juveniles";
+      primary.textContent = primaryData.tituloPrincipal || "Eventos juveniles";
       sectionSelect.append(primary);
       (Array.isArray(current.secciones) ? current.secciones : []).forEach(function (section, index) {
         if (!section || section.published === false) return;
@@ -99,9 +103,10 @@
     try {
       const token = await user.jwt();
       status.textContent = "Leyendo galería…";
-      const galleryFile = await gateway("data/galeria.json?ref=main", { method: "GET", headers: { "Accept": "application/vnd.github+json" } }, token);
-      const current = JSON.parse(atob(String(galleryFile.content).replace(/\s/g, "")));
       const selectedSection = sectionSelect?.value || "principal";
+      const targetPath = selectedSection.startsWith("seccion:") ? "data/galeria.json" : "data/galeria-principal.json";
+      const galleryFile = await gateway(`${targetPath}?ref=main`, { method: "GET", headers: { "Accept": "application/vnd.github+json" } }, token);
+      const current = JSON.parse(atob(String(galleryFile.content).replace(/\s/g, "")));
       let images;
       let sectionName;
       if (selectedSection.startsWith("seccion:")) {
@@ -135,7 +140,7 @@
       images.unshift(...uploaded);
       const json = JSON.stringify(current, null, 2) + "\n";
       const encoded = btoa(unescape(encodeURIComponent(json)));
-      await gateway("data/galeria.json", { method: "PUT", body: JSON.stringify({ message: `Agregar ${uploaded.length} fotos a la galería`, content: encoded, sha: galleryFile.sha, branch: "main" }) }, token);
+      await gateway(targetPath, { method: "PUT", body: JSON.stringify({ message: `Agregar ${uploaded.length} fotos a la galería`, content: encoded, sha: galleryFile.sha, branch: "main" }) }, token);
 
       progress.value = 100;
       status.textContent = "¡Listo!";
